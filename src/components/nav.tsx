@@ -14,13 +14,13 @@ export function NavLinks({ manager = false }: { manager?: boolean }) {
   const path = usePathname();
   const all = manager ? [...links, { href: "/gestione", label: "Account", icon: Users }] : links;
   return (
-    <nav className="flex min-w-0 gap-1 overflow-x-auto">
+    <nav className="flex min-w-0 gap-0.5 overflow-x-auto lg:gap-1">
       {all.map(({ href, label, icon: I }) => {
         const on = href === "/" ? path === "/" : path.startsWith(href);
         return (
           <Link key={href} href={href}
-            className={`flex shrink-0 items-center gap-2 rounded-full px-3.5 py-2 text-[14px] transition ${on ? "bg-white/14 text-white" : "text-white/70 hover:text-white"}`}>
-            <I className="size-4" /><span className={href === "/nuova" ? "" : "hidden sm:inline"}>{label}</span>
+            title={label} aria-label={label} className={`flex shrink-0 items-center gap-2 rounded-full px-2.5 py-2 lg:px-3.5 text-[14px] transition ${on ? "bg-white/14 text-white" : "text-white/70 hover:text-white"}`}>
+            <I className="size-4" /><span className="hidden lg:inline">{label}</span>
           </Link>
         );
       })}

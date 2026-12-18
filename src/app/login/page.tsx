@@ -22,8 +22,9 @@ export default async function LoginPage() {
     <main className="grid min-h-svh place-items-center bg-deep px-5 py-12 text-white">
       <div className="w-full max-w-[520px]">
         <div className="text-center">
-          <Image src={emblem} alt="Cresta et Duc" className="mx-auto w-[96px]" priority />
-          <p className="eyebrow mt-7 !text-gold-2">Reception</p>
+          <Image src={emblem} alt="Hotel Cresta et Duc" className="mx-auto w-[96px]" priority />
+          <p className="mt-4 font-serif text-[24px] tracking-wide">Hotel Cresta et Duc</p>
+          <p className="eyebrow mt-6 !text-gold-2">Reception</p>
           <h1 className="mt-1 font-serif text-[40px] leading-tight">Consegne di turno</h1>
         </div>
         {configError ? (
