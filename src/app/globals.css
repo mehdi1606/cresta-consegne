@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #f4f0e7;
+  --color-paper: #fbf9f4;
+  --color-line: #e4ddcd;
+  --color-ink: #1c2a22;
+  --color-ink-2: #3a473f;
+  --color-muted: #7a7d74;
+  --color-gold: #a8894b;
+  --color-gold-2: #c8af79;
+  --color-gold-3: #e6d8b6;
+  --color-deep: #1c2a22;
+  --color-deep-2: #24352b;
+  --color-alert: #a8402f;
+  --color-ok: #3f7a52;
+
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-jost), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@utility eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--color-gold);
+}
+
+@utility card {
+  background: var(--color-paper);
+  border: 1px solid var(--color-line);
+  border-radius: 18px;
+}
+
+@utility input {
+  width: 100%;
+  background: #fff;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  padding: 11px 14px;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--color-ink);
+  transition: border-color .15s, box-shadow .15s;
+  &:focus { outline: none; border-color: var(--color-gold-2); box-shadow: 0 0 0 3px rgb(200 175 121 / .25); }
+  &::placeholder { color: #a7a89f; }
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: transform .15s, background .15s, opacity .15s;
+  &:active { transform: scale(0.98); }
+  &:disabled { opacity: .55; cursor: default; }
+}
+@utility btn-primary { background: var(--color-deep); color: #fff; &:hover { background: var(--color-deep-2); } }
+@utility btn-gold { background: var(--color-gold); color: #fff; &:hover { background: #967a41; } }
+@utility btn-ghost { border: 1px solid var(--color-line); background: #fff; color: var(--color-ink); &:hover { border-color: var(--color-gold-2); } }
+
+@layer base {
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+    font-weight: 400;
+  }
+  button { cursor: pointer; }
+  ::selection { background: var(--color-gold-3); }
+  textarea { resize: vertical; }
+}
