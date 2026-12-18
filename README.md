@@ -2,7 +2,7 @@
 
 Shift handover app for the reception (Italian UI). Each receptionist closes their shift with a *consegna*; the next one sees it on the board, marks it as read and ticks off the open tasks.
 
-- Accounts (login by name tile, username = email): Meryem, Claudio, Simone (reception) and Manager. They are created on the first start from `src/lib/seed.ts`, each with its own temporary password (only the bcrypt hash is stored). At the first login each person must choose their own password.
+- Accounts (login by name tile, username = email): Meryem, Claudio, Simone, Waiel (reception) and Manager. They are created on the first start from `src/lib/seed.ts`, each with its own temporary password (only the bcrypt hash is stored). At the first login each person must choose their own password.
 - The manager has an extra **Account** page: add accounts, edit name/email/role, create a temporary password for someone who forgot theirs, disable or re-enable an account.
 - Each handover has: shift + date, urgent flag, shift notes (free text), arrivals, departures, guests to follow, problems/maintenance, cash float + note, and a task list (with room numbers).
 - Tasks stay on the board until someone ticks them. The app records who wrote each handover, who read it and who did each task, with times.
